@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bond Lab: 3D chemical bonding</title>
+<meta name="claude:search" content="A dark-themed 3D chemistry lab website. A landing page with a live hero slideshow cycling through atoms, ions, molecules and drugs leads to a lab with a library of simple bonds, acid–base and carbon reactions and known drugs such as folic acid, plus a drug designer that glows green or shakes red when a bond is possible or not.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#07151b;--bg2:#0c222b;--panel:#10303a;--ink:#e6f4f6;--mute:#93b4bc;--line:#25505c;--on:#4fd8ea;--onink:#04222a;--nm:#1f5a46;--m:#26467a;--md:#6a5420;--ng:#5a3a6a;--good:#5fe08a;--bad:#ff7a72}
+:root[data-theme=light]{color-scheme:light;--bg:#eef4f5;--bg2:#e1ecee;--panel:#fbfdfd;--ink:#12303a;--mute:#4b6a74;--line:#c0d3d7;--on:#0b7285;--onink:#fff;--nm:#cdebd5;--m:#d6e2f7;--md:#f5e6bd;--ng:#ead9f0;--good:#0d7a3a;--bad:#b3261e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:radial-gradient(70% 45% at 85% 0,rgba(79,216,234,.14),transparent),var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--on);color:var(--onink);padding:8px 12px;border-radius:8px;z-index:60}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px;line-height:1.05}h1{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.02em}h2{font-size:1.15rem}
+.nav,main,footer{max-width:1240px;margin:auto;padding-left:20px;padding-right:20px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:8px}.nav nav{display:flex;gap:18px;align-items:center}.nav a{color:var(--ink);text-decoration:none}
+.brand{font:700 1.2rem "Bricolage Grotesque",sans-serif;display:flex;gap:8px;align-items:center}.dot{width:14px;height:14px;border-radius:50%;background:var(--on);box-shadow:0 0 14px var(--on)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
+button:hover{border-color:var(--on)}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}.cta{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;min-height:520px;padding:24px 0}
+.eyebrow{color:var(--on);font:500 .8rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}.lede{color:var(--mute);font-size:1.1rem;max-width:34em;margin:14px 0 22px}
+#hero{height:480px;border-radius:24px;background:radial-gradient(circle at 50% 45%,rgba(79,216,234,.18),transparent 65%)}#hero canvas{display:block}.hwrap{position:relative}.cap{position:absolute;left:14px;right:14px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.cap strong{font:700 1.15rem "Bricolage Grotesque",sans-serif}#hf{font:.9rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-left:6px}.chip{font:500 .72rem "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--onink);background:var(--on);padding:2px 9px;border-radius:99px;margin-right:10px}.dots{display:flex}.dots button{width:24px;height:24px;padding:0;border:0;background:none}.dots button::before{content:"";display:block;margin:auto;width:9px;height:9px;border-radius:50%;background:var(--line)}.dots button[aria-current=true]::before{background:var(--on)}.cap>button{font-size:.85rem;padding:4px 10px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 56px}
+.card{text-align:left;display:flex;flex-direction:column;gap:8px;padding:18px;min-height:170px;background:linear-gradient(160deg,var(--panel),var(--bg2));border-radius:18px}.card:hover{transform:translateY(-3px)}
+.card strong{font:700 1.2rem "Bricolage Grotesque",sans-serif}.card span{color:var(--mute);font-size:.93rem}.card svg{width:72px;height:44px;stroke:var(--on);fill:var(--on)}.wide{grid-column:span 2}
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr) 330px;gap:14px;align-items:start;scroll-margin-top:12px}
+.lib,.insp{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.insp{max-height:640px;overflow:auto}
+#list{max-height:540px;overflow:auto}#list button{display:block;width:100%;text-align:left;margin:0 0 4px}#list summary{font-weight:600;cursor:pointer;margin:10px 0 4px}
+#stage{height:560px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#24505c,#07151b);touch-action:none;cursor:grab;border:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}#info b{font-size:1.05rem}#info small,.hint{color:var(--mute)}.hint{font-size:.9rem;margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#dmsg.ok{color:var(--good);font-weight:600}#dmsg.no{color:var(--bad);font-weight:600}#dstat{font:.85rem "JetBrains Mono",ui-monospace,monospace}#design details{margin-top:8px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100vw);background:var(--bg2);border-left:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top,0px)) 18px 18px;overflow:auto;z-index:40;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s}.dh{display:flex;justify-content:space-between;align-items:center}
+.scroll{overflow-x:auto}#pt{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:3px;min-width:700px}#pt button{padding:3px 0;line-height:1.1;font-weight:600;border-radius:6px}#pt small{display:block;font-size:9px;font-weight:400}
+#pt .nm{background:var(--nm)}#pt .m{background:var(--m)}#pt .md{background:var(--md)}#pt .ng{background:var(--ng)}#pt button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+footer{padding-top:40px;padding-bottom:32px}
+@media(max-width:1100px){.workspace{grid-template-columns:230px minmax(0,1fr)}.insp{grid-column:1/-1;max-height:none}}
+@media(max-width:720px){.hero{grid-template-columns:1fr}#hero{height:320px}.modes{grid-template-columns:1fr}.wide{grid-column:auto}.workspace{grid-template-columns:1fr}.center{order:-1}#list{max-height:240px}#stage{height:380px}}
+</style></head><body><a class="skip" href="#lab">Skip to the lab</a>
+<header class="nav"><a class="brand" href="#top"><span class="dot"></span>Bond Lab</a><nav><a href="#modes">Modes</a><a href="#lab">Lab</a><button id="theme" aria-label="Switch between dark and light theme">Theme</button></nav></header>
+<main id="top">
+<section class="hero"><div><p class="eyebrow">Interactive 3D chemistry</p><h1>See bonds form.<br>Build real molecules.</h1><p class="lede">From simple ionic and covalent bonds to drug molecules like folic acid. Design your own, and the lab tells you at once whether each bond is possible.</p><div class="row"><button class="cta" data-go="bonds">Explore bonds</button><button data-go="design">Design a drug</button></div></div><div class="hwrap"><div id="hero" aria-hidden="true"></div><div class="cap"><div><span id="hkind" class="chip"></span><strong id="hname"></strong> <span id="hf"></span></div><div class="dots" id="hdots" role="group" aria-label="Choose a slide"></div><button id="hpause">Pause slideshow</button></div></div></section>
+<section id="modes" class="modes" aria-label="Choose a mode">
+<button class="card wide" data-go="bonds"><svg viewBox="0 0 72 44" aria-hidden="true"><circle cx="18" cy="22" r="10"/><circle cx="50" cy="22" r="14" opacity=".6"/><path d="M28 22h8" stroke-width="3"/></svg><strong>Simple chemical bonds</strong><span>Ionic, covalent, hydrogen and metallic bonds, animated step by step.</span></button>
+<button class="card" data-go="rxn"><svg viewBox="0 0 72 44" aria-hidden="true"><circle cx="14" cy="12" r="7"/><circle cx="30" cy="30" r="9" opacity=".6"/><path d="M40 22h20m-6-6 6 6-6 6" fill="none" stroke-width="3"/></svg><strong>Reactions</strong><span>Acid–base and carbon chemistry: watch bonds break and atoms move.</span></button>
+<button class="card" data-go="drugs"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M10 14l14-8 14 8v16l-14 8-14-8z" fill="none" stroke-width="3"/><circle cx="52" cy="22" r="8"/></svg><strong>Known drugs</strong><span>Levodopa, folic acid, aspirin and more as real 3D structures.</span></button>
+<button class="card wide" data-go="design"><svg viewBox="0 0 72 44" aria-hidden="true"><circle cx="16" cy="30" r="8" style="fill:#5fe08a;stroke:none"/><circle cx="52" cy="14" r="8" style="fill:#ff7a72;stroke:none"/><path d="M22 26l24-8" stroke-dasharray="4 4" stroke-width="2.5"/></svg><strong>Drug designer</strong><span>Build your own molecule. Possible bonds glow green, impossible ones shake red.</span></button>
+</section>
+<section id="lab" class="workspace" aria-label="Lab">
+<aside class="lib"><h2>Library</h2><div id="list"></div></aside>
+<div class="center"><div id="stage" aria-label="3D molecule view. Drag to rotate."></div>
+<div class="ctl"><button id="play">Pause</button><button id="again">Replay reaction</button><label>Speed <input id="speed" type="range" min="0.3" max="2" step="0.1" value="1"></label><span id="step" aria-live="polite"></span></div>
+<button id="ptbtn" aria-expanded="false" aria-controls="drawer">Periodic table</button></div>
+<aside class="insp"><h2>Inspector</h2><div id="info"></div>
+<div id="design" style="display:none"><h2>Design your own drug</h2>
+<p class="hint">Pieces carry their hydrogens. Joining two atoms replaces hydrogens, so an atom with none left cannot take a new bond.</p>
+<div class="row" id="pal" role="group" aria-label="Pieces to add"></div>
+<div class="row" id="bt" role="group" aria-label="Bond type"></div>
+<div class="row"><button id="shift">Shift ring double bonds</button><button id="del">Remove selected atom</button><button id="clr">Clear all</button></div>
+<p id="dmsg" aria-live="polite"></p><p id="dstat"></p>
+<details><summary>How to build folic acid</summary><ol><li>Add Pterin, a C atom, an N atom and a Benzene ring.</li><li>With Single covalent, join the pterin ring carbon that has an H to the C atom, then C to N, then N to a benzene carbon.</li><li>Add Carboxylic acid and join its carbon to the benzene carbon opposite the nitrogen. Select a benzene atom and use Shift ring double bonds to see the bonds move.</li><li>Add Glutamic acid and join the acid carbon to its N. Water leaves and an amide forms.</li><li>When the formula reads C19H19N7O6 it matches folic acid.</li></ol><p class="hint">Also try Na to a carbon (red), Na to an acid O (green), or a hydrogen bond between an N–H and a C=O.</p></details></div></aside>
+</section></main>
+<aside id="drawer" class="drawer" aria-label="Periodic table"><div class="dh"><h2>Periodic table</h2><button id="ptclose">Close</button></div><p id="pick">Choose two elements to react them. You can pick the same one twice.</p><div class="scroll"><div id="pt"></div></div></aside>
+<footer><p class="hint">Simplified teaching models. Shapes and bonding rules are approximations and are not for laboratory or clinical decisions.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const S="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const Z=s=>S.indexOf(s)+1;
+function cell(z){if(z==1)return[1,1];if(z==2)return[1,18];if(z<=18){let i=(z-3)%8;return[z<11?2:3,i<2?i+1:i+11]}
+if(z<=54)return[z<37?4:5,(z-19)%18+1];if(z>=57&&z<=71)return[9,z-54];if(z>=89&&z<=103)return[10,z-86];
+if(z<=86)return[6,z<57?z-54:z-68];return[7,z<89?z-86:z-100]}
+const NM="H C N O F P S Cl Se Br I".split(" "),MD="B Si Ge As Sb Te At".split(" "),NG="He Ne Ar Kr Xe Rn Og".split(" ");
+const kind=s=>NG.includes(s)?"ng":NM.includes(s)?"nm":MD.includes(s)?"md":"m";
+const COL={H:0xf2f2f2,C:0x777f86,N:0x4a7dff,O:0xf0524a,F:0x7ddc6a,Cl:0x4fd04f,Na:0xa879ef,Mg:0x79c94a,Ca:0x55b96a,Cu:0xd98c4f,S:0xf0d040};
+const color=s=>COL[s]||{m:0x8fa8c8,nm:0x50c8a0,md:0xd9b45a,ng:0xc99be0}[kind(s)];
+// atoms: [symbol,x,y,z,charge]; bonds: [i,j,order]
+const tet=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x*.95));
+const R=[
+["Ionic","Sodium chloride","NaCl","ionic",[["Na",-1.2,0,0,1],["Cl",1.2,0,0,-1]],[[0,1,0]],"Sodium gives its outer electron to chlorine. Lattice energy is about 787 kJ/mol."],
+["Ionic","Magnesium oxide","MgO","ionic",[["Mg",-1.1,0,0,2],["O",1.1,0,0,-2]],[[0,1,0]],"Two electrons move from magnesium to oxygen. Lattice energy is about 3795 kJ/mol."],
+["Ionic","Calcium fluoride","CaF₂","ionic",[["Ca",0,0,0,2],["F",-2.1,0,0,-1],["F",2.1,0,0,-1]],[[0,1,0],[0,2,0]],"Calcium gives one electron to each fluorine. Lattice energy is about 2630 kJ/mol."],
+["Covalent","Hydrogen","H₂","cov",[["H",-.65,0,0],["H",.65,0,0]],[[0,1,1]],"One shared pair, a single bond. Bond energy about 436 kJ/mol."],
+["Covalent","Oxygen","O₂","cov",[["O",-.9,0,0],["O",.9,0,0]],[[0,1,2]],"Two shared pairs, a double bond. About 498 kJ/mol."],
+["Covalent","Nitrogen","N₂","cov",[["N",-.85,0,0],["N",.85,0,0]],[[0,1,3]],"Three shared pairs, a triple bond. About 945 kJ/mol."],
+["Covalent","Water","H₂O","cov",[["O",0,.3,0],["H",-1.19,-.62,0],["H",1.19,-.62,0]],[[0,1,1],[0,2,1]],"Polar bonds, H–O–H angle 104.5°. O–H is about 463 kJ/mol."],
+["Covalent","Methane","CH₄","cov",[["C",0,0,0],...tet.map(v=>["H",...v])],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],"Tetrahedral, 109.5°. C–H is about 413 kJ/mol."],
+["Covalent","Carbon dioxide","CO₂","cov",[["C",0,0,0],["O",-1.8,0,0],["O",1.8,0,0]],[[0,1,2],[0,2,2]],"Linear, two double bonds. Each C=O is about 800 kJ/mol."],
+["Covalent","Ammonia","NH₃","cov",[["N",0,.4,0],["H",1.3,-.3,0],["H",-.65,-.3,1.12],["H",-.65,-.3,-1.12]],[[0,1,1],[0,2,1],[0,3,1]],"Trigonal pyramid with one lone pair. N–H is about 391 kJ/mol."],
+["Coordinate","Ammonium","NH₄⁺","coord",[["N",0,0,0],...tet.map((v,i)=>["H",...v,i==3?1:0])],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],"Nitrogen donates both electrons of its lone pair to H⁺. Once formed, all four N–H bonds are equivalent."],
+["Hydrogen","Water dimer","(H₂O)₂","hbond",[["O",-1.7,0,0],["H",-.45,0,0],["H",-2.1,1.2,0],["O",1.5,0,0],["H",2.1,-.6,1],["H",2.1,-.6,-1]],[[0,1,1],[0,2,1],[3,4,1],[3,5,1],[1,3,-1]],"An attraction between molecules, about 20 kJ/mol, far weaker than an O–H bond."],
+["Metallic","Copper","Cu","metal",lattice("Cu","Cu"),[],"Cations sit in a sea of delocalised electrons, which explains conductivity and malleability."]];
+function lattice(a,b){let o=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=0;z<2;z++)o.push([(x+y+z)%2?b:a,x*1.7,y*1.7,z*1.7-.85]);return o}
+
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100),world=new THREE.Group();
+ren.setPixelRatio(Math.min(devicePixelRatio,2));$("stage").appendChild(ren.domElement);cam.position.set(0,1,10);cam.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x223344,.9),world);const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(3,5,6);scene.add(dl);
+// the lab: bench and glass reaction chamber
+const bench=new THREE.GridHelper(14,14,0x5f8f99,0x2d535d);bench.position.y=-3;scene.add(bench);
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(4,4,6,48,1,true),new THREE.MeshBasicMaterial({color:0x9fe8ff,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));scene.add(glass);
+for(const y of[-3,3]){const r=new THREE.Mesh(new THREE.TorusGeometry(4,.04,8,64),new THREE.MeshBasicMaterial({color:0x9fe8ff}));r.rotation.x=Math.PI/2;r.position.y=y;scene.add(r)}
+const flash=new THREE.PointLight(0xffd27a,0,12);scene.add(flash);
+const ball=(r,c)=>new THREE.Mesh(new THREE.SphereGeometry(r,24,18),new THREE.MeshStandardMaterial({color:c,roughness:.35}));
+function label(t){const c=document.createElement("canvas");c.width=128;c.height=64;const g=c.getContext("2d");g.font="bold 40px sans-serif";g.textAlign="center";g.lineWidth=7;g.strokeStyle="#000";g.strokeText(t,64,46);g.fillStyle="#fff";g.fillText(t,64,46);
+const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(1.2,.6,1);return s}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),ease=x=>x<0?0:x>1?1:x*x*(3-2*x),sup=q=>(Math.abs(q)>1?Math.abs(q):"")+(q>0?"+":"−");
+let A,B,E,cur,t=0,playing=true;
+function load(r){cur=r;t=0;$("design").style.display="none";$("info").style.display="";document.querySelector(".ctl").style.display="";world.clear();world.rotation.set(0,0,0);world.scale.setScalar(r[3]=="rxn"?Math.min(.85,3.6/Math.max(...r[4].map(a=>Math.max(Math.hypot(a[1],a[2],a[3]),Math.hypot(a[4],a[5],a[6]))))):1);
+if(r[3]=="rxn"){loadRxn(r);mark(r[1]);return}
+const[,name,f,type,atoms,bonds,note]=r;
+A=atoms.map((a,i)=>{const end=V(a[1],a[2],a[3]),g=new THREE.Group(),sz=a[0]=="H"?.38:type=="metal"?.55:.6,m=ball(sz,color(a[0])),n=label(a[0]),q=a[4]||0,c=label(q?a[0]+sup(q):a[0]);g.add(m,n,c);n.position.y=c.position.y=sz+.3;world.add(g);
+const ang=i*2.4;return{g,m,n,c,q,s:a[0],end,start:V(Math.cos(ang)*3.2,(i%3-1)*1.6,Math.sin(ang)*3.2)}});
+B=[];E=[];
+for(const[i,j,o]of bonds){if(o<0){for(let k=1;k<7;k++){const d=ball(.06,0x8fe3ff);world.add(d);B.push({d,i,j,k:k/7})}continue}
+for(let n=0;n<o;n++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1,12),new THREE.MeshStandardMaterial({color:0xdfeaec}));world.add(s);B.push({s,i,j,off:(n-(o-1)/2)*.27})}
+if(type=="cov"||type=="coord")for(let n=0;n<o*2;n++)addE(i,j,n,o,type=="coord"&&j==4)}
+if(type=="ionic")for(const[i,j]of bonds){const k=Math.min(Math.abs(A[i].q),Math.abs(A[j].q));for(let n=0;n<k;n++)addE(i,j,n,k)}
+if(type=="metal")for(let n=0;n<34;n++)addE(0,0,n,34);
+$("info").innerHTML=`<b>${name} (${f})</b>, ${{ionic:"ionic",cov:"covalent",coord:"coordinate",hbond:"hydrogen",metal:"metallic"}[type]} bonding<br>${note}<br><small>A schematic of bond formation at atom level, not the full laboratory mechanism. Sizes are not to scale.</small>`;
+mark(name)}
+function mark(name){document.querySelectorAll("#list button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==name));playing=true;$("play").textContent="Pause"}
+function addE(i,j,n,o,donor){const d=ball(.09,0xffe14d);world.add(d);E.push({d,i,j,n,o,donor})}
+function frame(){if(cur[3]=="design")return frameDes();if(cur[3]=="rxn")return frameRxn();const p=ease((t-1)/2.5),join=ease((t-3)/2),type=cur[3];
+A.forEach((a,i)=>{const near=a.end.clone().multiplyScalar(1.7);
+a.g.position.copy(t<3?a.start.clone().lerp(near,p):near.lerp(a.end,join));a.g.position.x+=Math.sin(t*5+i)*.03;
+const done=type=="coord"?t>4:t>3;a.n.visible=!(done&&a.q);a.c.visible=!a.n.visible;
+a.m.scale.setScalar(type=="ionic"&&t>3?(a.q>0?.75:1.2):1)});
+for(const b of B){const a=A[b.i].g.position,c=A[b.j].g.position,v=c.clone().sub(a);
+if(b.d){b.d.position.copy(a).addScaledVector(v,b.k);b.d.visible=t>4.5;continue}
+const side=V(-v.y,v.x,0).normalize();b.s.visible=t>4.2;b.s.position.copy(a).addScaledVector(v,.5).addScaledVector(side,b.off);b.s.scale.y=v.length();b.s.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());
+if(type=="ionic"){b.s.scale.x=b.s.scale.z=.35}}
+for(const e of E){const a=A[e.i].g.position,c=A[e.j].g.position,an=t*3+e.n*6.283/e.o,orb=V(Math.cos(an),Math.sin(an),Math.sin(an*.7)).multiplyScalar(.75);
+if(type=="metal"){const k=e.n;e.d.position.set(Math.sin(t*.7+k*2.1)*2.3,Math.sin(t*.9+k*1.3)*2.3,Math.sin(t*1.1+k)*1.2);continue}
+if(type=="ionic"){const h=ease((t-2.6-e.n*.3)/1.2);e.d.position.copy(a).add(orb).lerp(c.clone().add(orb),h);e.d.position.y+=Math.sin(h*3.14)*1.2}
+else{const mid=a.clone().lerp(c,.5),own=(e.donor?a:(e.n%2?c:a)).clone().add(orb);e.d.position.copy(own).lerp(mid.add(orb.multiplyScalar(.35)),ease((t-3)/1.5))}}
+flash.intensity=Math.max(0,1-Math.abs(t-4.3))*3;
+$("step").textContent=t<1?"1. Separate reactants":t<3?"2. Particles approach":t<4.5?(type=="ionic"?"3. Electrons transfer":type=="metal"?"3. Electrons delocalise":type=="hbond"?"3. Partial charges attract":"3. Electrons pair up"):"4. Bond formed"}
+let last=0,drag=null;const st=$("stage");
+let p0=[0,0];st.onpointerdown=e=>{drag=[e.clientX,e.clientY];p0=drag;st.setPointerCapture(e.pointerId)};st.onpointerup=st.onpointercancel=e=>{if(drag&&e.type=="pointerup"&&cur[3]=="design"&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])<6)pick(e);drag=null};
+st.onpointermove=e=>{if(!drag)return;world.rotation.y+=(e.clientX-drag[0])*.01;world.rotation.x+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function loop(ms){const dt=Math.min((ms-last)/1000,.05);last=ms;if(playing){t+=dt*$("speed").value;if(!drag&&cur[3]!="design"&&(cur[3]!="rxn"||cur[8]))world.rotation.y+=dt*.15}
+const w=st.clientWidth,h=st.clientHeight;if(ren.domElement.width!=Math.floor(w*ren.getPixelRatio())){ren.setSize(w,h);cam.aspect=w/h;cam.position.z=w<500?14:10;cam.updateProjectionMatrix()}
+frame();ren.render(scene,cam);requestAnimationFrame(loop)}
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play"};
+$("again").onclick=()=>{t=0;playing=true;$("play").textContent="Pause"};
+
+// molecular reactions. atom: "El  x y z (before)  x y z (after)  charge-before charge-after"; bonds: - single, = double, # triple
+const M=(g,name,eq,note,atoms,before,after)=>R.push([g,name,eq,"rxn",atoms.split("|").map(a=>a.trim().split(/\s+/)),before,note,after]);
+const acid="C -3 0 0 -3 0 0|H -3.5 .9 0 -3.5 .9 0|H -4 -.4 0 -4 -.4 0|H -2.8 -.5 .9 -2.8 -.5 .9|C -1.8 0 0 -1.8 0 0|O -1.3 1.2 0 -1.3 1.2 0";
+M("Acid–base","Neutralisation","HCl + NaOH → NaCl + H₂O","The proton from HCl joins OH⁻ to make water. Na⁺ and Cl⁻ are left as salt (dissolved, if in water).",
+"H -1.6 0 0 .9 .7 0|Cl -3 0 0 -3 0 0 0 -1|Na 1 0 0 -1.3 0 0 1 1|O 2.6 0 0 1.8 0 0 -1 0|H 3.5 .6 0 2.7 .7 0","0-1,3-4","3-4,3-0");
+M("Acid–base","Strong acid in water","HCl + H₂O → H₃O⁺ + Cl⁻","HCl donates a proton (acid) and water accepts it (base).",
+"H -.8 0 0 .7 -.1 .6|Cl -2.2 0 0 -2.6 0 0 0 -1|O 1.8 0 0 1.6 .2 0 0 1|H 2.5 .8 0 2.6 .5 0|H 2.5 -.8 0 1.7 .5 -1.1","0-1,2-3,2-4","2-0,2-3,2-4");
+M("Acid–base","Acetic acid + ammonia","CH₃COOH + NH₃ → CH₃COO⁻ + NH₄⁺","A weak acid hands a proton to a weak base, giving ammonium acetate. The reaction is an equilibrium in water.",
+acid+"|O -1 -1 0 -1 -1 0 0 -1|H -.1 -1 0 .9 -.3 0|N 2 -.6 0 1.8 -.2 0 0 1|H 2.9 -.2 0 2.7 .3 0|H 2 -1.2 .8 2 -.8 .8|H 2 -1.2 -.8 2 -.8 -.8","0-1,0-2,0-3,0-4,4=5,4-6,6-7,8-9,8-10,8-11","0-1,0-2,0-3,0-4,4=5,4-6,8-7,8-9,8-10,8-11");
+M("Carbon chemistry","Methane combustion","CH₄ + 2O₂ → CO₂ + 2H₂O","Releases about 890 kJ per mole of methane.",
+"C 0 0 0 0 1.8 0|H .7 .7 .7 -3.3 -1.6 0|H -.7 -.7 .7 -1.7 -1.6 0|H .7 -.7 -.7 1.7 -1.6 0|H -.7 .7 -.7 3.3 -1.6 0|O -3.5 .5 0 -1.3 1.8 0|O -2.3 .5 0 -2.5 -1 0|O 2.3 .5 0 1.3 1.8 0|O 3.5 .5 0 2.5 -1 0","0-1,0-2,0-3,0-4,5=6,7=8","0=5,0=7,6-1,6-2,8-3,8-4");
+const ene="C -.7 0 0 -.7 0 0|C .7 0 0 .7 0 0|H -1.2 .9 0 -1.1 .9 -.4|H -1.2 -.9 0 -1.1 -.9 -.4|H 1.2 .9 0 1.1 .9 -.4|H 1.2 -.9 0 1.1 -.9 -.4";
+M("Carbon chemistry","Ethylene to ethane","C₂H₄ + H₂ → C₂H₆","Hydrogenation over a nickel, palladium or platinum catalyst. The catalyst surface is not shown.",
+ene+"|H -.6 2.5 0 -1 0 1|H .6 2.5 0 1 0 1","0=1,0-2,0-3,1-4,1-5,6-7","0-1,0-2,0-3,1-4,1-5,0-6,1-7");
+M("Carbon chemistry","Ethanol from ethylene","C₂H₄ + H₂O → C₂H₅OH","Industrial hydration with a phosphoric acid catalyst, about 300 °C and 60–70 atm.",
+"C -2 0 0 -1.2 0 0|C -.6 0 0 .2 0 0|H -2.5 .9 0 -1.6 .9 0|H -2.5 -.9 0 -1.6 -.9 0|H -.1 .9 0 .5 .7 .8|H -.1 -.9 0 .5 .3 -1|O 2 0 0 .9 -1.2 0|H 2.6 .8 0 1.8 -1.2 0|H 1.2 .6 0 -2.2 0 0","0=1,0-2,0-3,1-4,1-5,6-7,6-8","0-1,0-2,0-3,1-4,1-5,1-6,6-7,0-8");
+M("Carbon chemistry","Methanol synthesis","CO + 2H₂ → CH₃OH","Made from syngas over a Cu/ZnO/Al₂O₃ catalyst, about 200–300 °C and 50–100 atm.",
+"C -1 0 0 -.6 0 0|O .2 0 0 .8 0 0|H -2 1.8 0 -1 1 0|H -.8 1.8 0 -1 -.5 .9|H 1 -1.8 0 -1 -.5 -.9|H 2.2 -1.8 0 1.2 .9 0","0#1,2-3,4-5","0-1,0-2,0-3,0-4,1-5");
+const eth="0-1,0-2,0-3,0-4,4=5,10-11,10-12,8-10,10-13,13-14,13-15,13-16";
+M("Carbon chemistry","Making ethyl acetate","CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O","Fischer esterification with a sulfuric acid catalyst and heat. It is reversible. The water's oxygen comes from the acid, not the alcohol.",
+"C -3.4 0 0 -2.6 0 0|H -3.9 .9 0 -3.1 .9 0|H -4.3 -.4 0 -3.5 -.4 0|H -3.2 -.5 .9 -2.4 -.5 .9|C -2.2 0 0 -1.4 0 0|O -1.8 1.2 0 -1 1.2 0|O -1.4 -1 0 -.5 -2.7 0|H -.7 -1.5 0 -1.3 -3.1 0|O .8 0 0 -.3 -.7 0|H .2 .7 0 .3 -3.1 0|C 2 0 0 .9 0 0|H 2 .6 .9 .9 .6 .9|H 2 .6 -.9 .9 .6 -.9|C 3.2 -.8 0 2.1 -.8 0|H 4.1 -.2 0 3 -.2 0|H 3.2 -1.4 .9 2.1 -1.4 .9|H 3.2 -1.4 -.9 2.1 -1.4 -.9",eth+",4-6,6-7,8-9",eth+",4-8,6-7,6-9");
+function loadRxn(r){const[,name,eq,,atoms,before,note,after]=r;
+A=atoms.map(a=>{const[s,...v]=a,n=v.map(Number),q=[n[6]||0,n[7]||0],g=new THREE.Group(),sz=s=="H"?.27:.43;g.add(ball(sz,color(s)));
+const quiet=atoms.length>20;const tags=q.map(c=>{const l=label(quiet&&(s=="C"||s=="H")&&!c?"":c?s+sup(c):s);l.scale.set(.9,.45,1);l.position.y=sz+.22;g.add(l);return l});world.add(g);
+return{g,tags,start:V(n[0],n[1],n[2]),end:V(n[3],n[4],n[5])}});
+B=[];E=[];
+[before,after].forEach((list,phase)=>list.split(",").forEach(x=>{const mt=x.match(/(\d+)([-=#])(\d+)/);if(!mt)return;const[,i,k,j]=mt,o="-=#".indexOf(k)+1;
+for(let n=0;n<o;n++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1,10),new THREE.MeshStandardMaterial({color:0xdfeaec}));world.add(c);B.push({s:c,i:+i,j:+j,off:(n-(o-1)/2)*.2,phase})}}));
+$("info").innerHTML=`<b>${name}</b><br>${eq}<br>${note}<br><small>${r[8]?"3D shape from a computed low-energy conformation. Atom sizes are not to scale.":"Simplified: real mechanisms pass through intermediate steps that are not shown."}</small>`}
+function frameRxn(){const move=ease((t-3)/2);
+A.forEach(a=>{const from=a.start.clone();from.x*=1+.35*(1-ease((t-1)/1.8));a.g.position.copy(from.lerp(a.end,move));a.g.position.x+=Math.sin(t*5+a.end.y*3)*.02;a.tags[0].visible=t<4;a.tags[1].visible=t>=4});
+for(const b of B){const a=A[b.i].g.position,v=A[b.j].g.position.clone().sub(a),side=V(-v.y,v.x,0).normalize();
+b.s.visible=b.phase?t>4.6:t<3.3;b.s.position.copy(a).addScaledVector(v,.5).addScaledVector(side,b.off);b.s.scale.y=v.length();b.s.quaternion.setFromUnitVectors(V(0,1,0),v.normalize())}
+flash.intensity=Math.max(0,1-Math.abs(t-3.6))*3;
+$("step").textContent=cur[8]?(t<3?"1. Separate atoms":t<4.6?"2. Atoms drift into place":"3. Bonds form: molecule assembled"):t<1?"1. Reactants":t<3?"2. Molecules collide":t<5?"3. Bonds break and atoms move":"4. Products formed"}
+
+const KD=JSON.parse(`{"mols":[["Known drugs","Levodopa (L-DOPA)","C₉H₁₁NO₄","rxn",[["N",5.38,-0.55,-3.06,-3.37,-1.46,0.21],["C",-5.15,3.69,-0.77,-2.09,-0.74,0.43],["C",2.05,-5.4,0.72,-1.15,-0.91,-0.78],["C",-0.01,0.19,-6.4,0.23,-0.34,-0.55],["C",-5.65,3.42,-2.7,0.58,0.92,-1.07],["C",3.17,4.61,-2.34,1.85,1.46,-0.85],["C",-3.55,3.59,3.8,2.77,0.74,-0.1],["O",-2.83,0.67,-6.57,4.03,1.21,0.15],["C",-3.25,-4.57,-2.29,2.43,-0.51,0.43],["O",-2.12,5.52,-4.08,3.34,-1.21,1.17],["C",-0.2,6.84,-2.03,1.17,-1.05,0.21],["C",2.3,1.92,-5.15,-2.4,0.75,0.63],["O",1.93,5.15,-4.02,-2.93,1.49,-0.18],["O",4.08,4.61,4.17,-2.03,1.21,1.84],["H",2.43,-1.6,-5.03,-3.17,-2.42,-0.05],["H",3.33,5.22,1.03,-3.85,-1.04,-0.58],["H",-2.74,-2.85,-5.28,-1.63,-1.13,1.34],["H",-4.97,1.5,3.23,-1.59,-0.45,-1.68],["H",-2.39,-2.81,-4.5,-1.04,-1.98,-1.02],["H",1.0,-2.61,-6.64,-0.14,1.48,-1.66],["H",3.13,-6.49,1.39,2.1,2.43,-1.27],["H",-6.4,-2.54,0.98,4.12,2.08,-0.28],["H",5.24,-2.81,-4.1,4.13,-0.64,1.18],["H",0.82,-5.58,2.1,0.93,-2.02,0.63],["H",-3.75,4.47,-3.42,-2.32,2.14,1.84]],"","The amino acid precursor of dopamine, used to treat Parkinson's disease. Unlike dopamine it can cross the blood–brain barrier.","0-1,1-2,2-3,3-4,4=5,5-6,6-7,6=8,8-9,8-10,1-11,11=12,11-13,10=3,0-14,0-15,1-16,2-17,2-18,4-19,5-20,7-21,9-22,10-23,13-24","build"],["Known drugs","Benserazide","C₁₀H₁₅N₃O₅","rxn",[["C",3.6,-6.85,-1.2,-1.78,-0.37,0.98],["C",-6.32,0.47,3.98,-2.79,0.47,1.48],["C",3.31,3.22,5.21,-3.86,0.8,0.66],["C",4.8,4.6,4.88,-3.93,0.3,-0.64],["C",5.86,3.24,4.36,-2.93,-0.53,-1.13],["C",4.82,0.74,6.19,-1.84,-0.88,-0.33],["C",0.26,-5.79,4.13,-0.73,-1.77,-0.85],["N",-4.99,-0.57,5.2,0.38,-1.01,-1.46],["N",-1.98,6.52,-5.74,1.15,-0.34,-0.48],["C",7.25,0.64,3.9,2.49,-0.69,-0.32],["O",0.57,-1.82,-6.95,3.0,-1.69,-0.82],["C",-5.92,0.99,-6.05,3.24,0.27,0.62],["C",-0.0,4.95,-6.61,4.75,0.16,0.41],["O",-8.32,-2.77,-1.46,5.43,1.1,1.26],["N",-5.54,6.2,-2.69,2.76,1.67,0.42],["O",6.96,2.24,0.16,-3.05,-1.0,-2.41],["O",3.85,5.24,5.02,-4.99,0.63,-1.44],["O",0.84,3.2,6.24,-4.87,1.62,1.09],["H",-5.94,4.13,-1.8,-0.94,-0.63,1.62],["H",-0.68,-6.52,2.06,-2.71,0.84,2.49],["H",-5.41,4.3,0.87,-1.14,-2.45,-1.61],["H",-6.52,-4.54,3.02,-0.36,-2.42,-0.05],["H",-4.32,5.21,0.81,0.99,-1.69,-1.92],["H",-3.7,5.96,2.72,0.92,0.62,-0.24],["H",8.44,-0.57,1.47,2.99,-0.01,1.65],["H",6.26,0.88,-6.11,5.03,0.39,-0.62],["H",6.78,-0.32,4.89,5.12,-0.84,0.64],["H",-5.41,1.72,-4.85,5.39,0.75,2.16],["H",-4.82,5.96,-4.45,3.38,2.26,1.0],["H",6.91,-1.58,0.27,3.01,1.95,-0.53],["H",-3.46,6.41,3.72,-3.87,-0.59,-2.75],["H",2.54,-2.97,6.46,-5.54,1.21,-0.89],["H",2.06,-0.28,-7.34,-4.68,1.89,2.0]],"","Given together with levodopa. It blocks the enzyme DOPA decarboxylase outside the brain and does not cross the blood–brain barrier. The drug is a racemic mixture; one mirror image is shown.","0=1,1-2,2=3,3-4,4=5,5-6,6-7,7-8,8-9,9=10,9-11,11-12,12-13,11-14,4-15,3-16,2-17,5-0,0-18,1-19,6-20,6-21,7-22,8-23,11-24,12-25,12-26,13-27,14-28,14-29,15-30,16-31,17-32","build"],["Known drugs","Carbidopa","C₁₀H₁₄N₂O₄","rxn",[["C",5.33,3.63,-0.02,-1.42,-1.06,-1.4],["C",-2.82,-7.64,-0.07,-1.68,-0.21,-0.14],["C",3.7,0.32,-5.09,-0.61,-0.5,0.96],["C",3.43,2.77,5.39,0.84,-0.36,0.54],["C",0.69,1.16,-6.19,1.61,-1.51,0.27],["C",-5.48,-1.37,2.58,2.95,-1.4,-0.12],["C",-6.86,0.69,2.45,3.52,-0.14,-0.24],["O",-0.83,-3.2,-6.55,4.82,-0.02,-0.62],["C",6.17,3.06,-1.74,2.77,1.01,0.03],["O",1.49,-6.59,0.2,3.39,2.22,-0.1],["C",-3.42,-4.95,2.05,1.44,0.9,0.42],["N",-0.95,-0.5,6.61,-1.7,1.22,-0.6],["N",-5.06,2.42,-4.88,-1.97,2.14,0.5],["C",2.34,-6.63,-0.86,-3.08,-0.61,0.38],["O",0.1,6.15,3.35,-4.1,0.07,0.34],["O",3.44,-5.03,-0.98,-3.14,-1.87,0.88],["H",-3.25,6.14,0.9,-2.26,-0.98,-2.11],["H",-5.36,5.81,0.54,-0.51,-0.76,-1.93],["H",-0.32,1.64,6.92,-1.33,-2.12,-1.15],["H",0.36,-1.41,-6.0,-0.78,0.14,1.83],["H",-3.87,3.38,-4.13,-0.75,-1.52,1.35],["H",2.39,-7.14,1.53,1.17,-2.5,0.35],["H",-7.83,-0.04,0.87,3.54,-2.28,-0.33],["H",0.73,6.56,-1.51,4.99,0.94,-0.63],["H",-4.97,3.62,3.85,2.72,2.91,0.09],["H",-5.15,-1.71,-4.3,0.85,1.79,0.63],["H",-4.77,5.71,0.09,-2.41,1.3,-1.33],["H",-0.78,3.94,6.48,-2.95,2.07,0.8],["H",5.23,-2.73,-3.57,-1.85,3.11,0.2],["H",5.96,-2.64,-0.4,-4.08,-1.97,1.14]],"","Another DOPA decarboxylase inhibitor given with levodopa. Like benserazide it stays outside the brain.","0-1,1-2,2-3,3-4,4=5,5-6,6-7,6=8,8-9,8-10,1-11,11-12,1-13,13=14,13-15,10=3,0-16,0-17,0-18,2-19,2-20,4-21,5-22,7-23,9-24,10-25,11-26,12-27,12-28,15-29","build"],["Known drugs","Dopamine","C₈H₁₁NO₂","rxn",[["N",-5.41,-4.21,-1.16,2.91,1.11,-0.27],["C",-4.26,-4.02,1.19,2.54,-0.17,0.34],["C",-4.21,-2.54,3.78,1.49,-0.93,-0.47],["C",5.18,2.77,-0.85,0.08,-0.42,-0.28],["C",-1.07,3.82,4.9,-0.35,0.75,-0.91],["C",1.38,-6.32,-2.03,-1.65,1.23,-0.73],["C",1.8,5.45,1.67,-2.53,0.53,0.09],["O",4.65,5.09,-1.49,-3.81,0.98,0.28],["C",4.93,-2.23,4.24,-2.12,-0.64,0.73],["O",6.69,-1.12,1.94,-3.0,-1.31,1.54],["C",-4.06,-1.83,3.59,-0.82,-1.11,0.55],["H",5.04,-2.18,-4.26,3.62,1.56,0.31],["H",4.26,4.59,2.44,3.34,0.95,-1.18],["H",1.76,-3.91,4.95,2.19,0.0,1.36],["H",-6.46,-1.54,-1.88,3.45,-0.78,0.4],["H",4.72,4.31,1.14,1.52,-1.99,-0.18],["H",-0.65,-5.25,-3.25,1.73,-0.92,-1.54],["H",6.78,0.8,-1.55,0.33,1.31,-1.55],["H",2.02,6.02,2.35,-1.95,2.14,-1.24],["H",0.14,-6.96,0.65,-3.92,1.81,-0.22],["H",-2.08,-6.03,0.93,-2.56,-2.08,1.91],["H",4.89,-2.71,-0.2,-0.5,-2.02,1.06]],"","The neurotransmitter that is depleted in Parkinson's disease. As a drug it cannot cross the blood–brain barrier.","0-1,1-2,2-3,3-4,4=5,5-6,6-7,6=8,8-9,8-10,10=3,0-11,0-12,1-13,1-14,2-15,2-16,4-17,5-18,7-19,9-20,10-21","build"],["Known drugs","Aspirin (acetylsalicylic acid)","C₉H₈O₄","rxn",[["C",0.1,6.56,-1.46,3.4,0.55,-0.04],["C",0.08,5.12,-1.52,2.04,0.14,0.44],["O",-2.58,4.58,1.69,1.69,0.14,1.61],["O",2.52,3.31,4.05,1.29,-0.27,-0.66],["C",-2.21,5.09,-3.46,-0.03,-0.58,-0.31],["C",5.17,3.34,-2.85,-0.33,-1.94,-0.16],["C",-4.27,-2.59,1.77,-1.63,-2.33,0.15],["C",-2.75,-1.76,-5.52,-2.63,-1.37,0.3],["C",-2.87,2.61,4.66,-2.33,-0.01,0.13],["C",-5.59,2.28,1.7,-1.02,0.4,-0.19],["C",1.2,-5.18,0.29,-0.7,1.83,-0.4],["O",6.21,-0.11,-2.03,0.36,2.31,-0.75],["O",4.49,3.82,3.31,-1.76,2.64,-0.15],["H",-0.19,4.86,-4.53,3.92,-0.31,-0.47],["H",-4.67,0.69,2.6,3.98,0.93,0.81],["H",0.25,4.75,-3.67,3.31,1.36,-0.78],["H",0.85,6.35,-1.43,0.45,-2.69,-0.28],["H",1.79,-4.59,-3.25,-1.87,-3.38,0.28],["H",-2.66,-2.71,-4.73,-3.64,-1.67,0.55],["H",-3.09,-4.44,-0.22,-3.12,0.72,0.25],["H",-5.87,-3.19,-1.12,-1.4,3.54,-0.31]],"","Its acetyl group is transferred to the enzyme cyclooxygenase, which lowers prostaglandin production (pain, fever, inflammation).","0-1,1=2,1-3,3-4,4=5,5-6,6=7,7-8,8=9,9-10,10=11,10-12,9-4,0-13,0-14,0-15,5-16,6-17,7-18,8-19,12-20","build"],["Known drugs","Paracetamol (acetaminophen)","C₈H₉NO₂","rxn",[["C",1.63,-4.05,-4.9,-3.66,-0.58,0.09],["C",-3.69,0.96,-5.13,-2.21,-0.9,-0.16],["O",-6.7,0.38,-2.17,-1.88,-1.97,-0.65],["N",0.69,-5.56,-3.82,-1.38,0.15,0.19],["C",1.68,2.91,-5.9,0.03,0.21,0.08],["C",3.63,-3.19,4.19,0.81,-0.84,-0.4],["C",5.36,-2.5,0.43,2.21,-0.71,-0.47],["C",2.2,-4.38,3.37,2.81,0.47,-0.06],["O",-4.47,-4.22,-0.97,4.16,0.64,-0.11],["C",-5.33,-1.87,-2.3,2.04,1.52,0.42],["C",4.23,-5.33,1.31,0.65,1.39,0.49],["H",6.26,2.67,0.27,-4.06,-0.01,-0.76],["H",5.55,-0.72,3.55,-4.23,-1.51,0.2],["H",-0.49,-2.91,6.42,-3.78,0.0,1.01],["H",5.06,-3.2,-2.58,-1.82,0.98,0.55],["H",1.11,-1.18,-6.38,0.38,-1.78,-0.73],["H",-5.41,2.1,4.23,2.79,-1.55,-0.85],["H",2.23,-5.36,-1.7,4.56,-0.18,-0.47],["H",2.52,1.94,-6.72,2.52,2.44,0.74],["H",3.86,-0.95,-3.99,0.07,2.23,0.87]],"","Pain and fever relief. Its exact mechanism is still debated, and it is a weak anti-inflammatory.","0-1,1=2,1-3,3-4,4-5,5=6,6-7,7-8,7=9,9-10,10=4,0-11,0-12,0-13,3-14,5-15,6-16,8-17,9-18,10-19","build"],["Known drugs","Ibuprofen","C₁₃H₁₈O₂","rxn",[["C",-7.11,-1.67,-2.3,-4.55,1.01,-0.3],["C",2.42,5.03,-5.03,-3.13,0.65,0.16],["C",-0.16,4.82,-6.41,-3.2,-0.34,1.33],["C",-1.81,5.16,-4.36,-2.34,0.07,-1.03],["C",6.68,4.27,-1.3,-0.87,-0.12,-0.75],["C",-1.65,-6.9,2.92,-0.34,-1.41,-0.57],["C",-6.36,-0.41,-1.86,1.02,-1.59,-0.3],["C",-5.93,3.91,0.45,1.88,-0.49,-0.2],["C",6.07,-0.38,3.62,1.35,0.8,-0.37],["C",-0.48,-1.17,6.4,-0.01,0.98,-0.64],["C",-3.69,6.86,0.31,3.35,-0.7,0.1],["C",6.51,1.17,-1.22,4.27,-0.1,-0.97],["C",5.94,-2.76,1.7,3.71,-0.24,1.5],["O",2.49,6.43,3.65,3.62,-0.9,2.52],["O",6.41,-0.87,0.74,4.12,1.04,1.58],["H",1.66,0.93,8.14,-5.09,0.14,-0.66],["H",-6.28,3.21,0.26,-4.52,1.75,-1.1],["H",2.96,1.25,6.27,-5.12,1.45,0.53],["H",-7.53,1.4,3.05,-2.65,1.56,0.51],["H",-5.74,-2.36,-1.49,-3.81,0.07,2.14],["H",4.34,4.32,-5.35,-3.65,-1.29,1.02],["H",3.84,7.02,1.15,-2.21,-0.55,1.73],["H",-4.5,1.14,-4.8,-2.42,0.75,-1.9],["H",7.51,3.85,0.67,-2.78,-0.88,-1.36],["H",3.7,2.53,6.1,-0.99,-2.28,-0.64],["H",7.55,2.07,-1.55,1.4,-2.6,-0.16],["H",0.22,-6.62,-1.08,1.99,1.68,-0.29],["H",-3.85,-6.76,-0.4,-0.4,1.99,-0.77],["H",1.96,-6.24,-1.93,3.56,-1.78,0.1],["H",3.66,5.74,1.6,4.16,0.99,-1.05],["H",3.43,4.7,4.27,5.32,-0.31,-0.73],["H",-4.49,2.88,4.31,4.05,-0.53,-1.95],["H",2.34,-5.36,-5.25,4.26,1.19,2.54]],"","An NSAID that reversibly blocks cyclooxygenase (COX-1 and COX-2). Sold as a mixture of mirror images; one is shown.","0-1,1-2,1-3,3-4,4-5,5=6,6-7,7=8,8-9,7-10,10-11,10-12,12=13,12-14,9=4,0-15,0-16,0-17,1-18,2-19,2-20,2-21,3-22,3-23,5-24,6-25,8-26,9-27,10-28,11-29,11-30,11-31,14-32","build"],["Known drugs","Caffeine","C₈H₁₀N₄O₂","rxn",[["C",-4.96,-1.29,-2.91,3.18,-0.98,0.04],["N",0.6,-1.48,-5.6,2.16,0.03,0.06],["C",5.02,3.39,-1.17,2.36,1.38,0.13],["N",-0.35,-3.67,5.7,1.22,2.04,0.13],["C",-5.37,-2.77,1.02,0.26,1.07,0.06],["C",4.11,3.04,2.65,0.81,-0.17,0.01],["C",-2.48,5.7,-0.76,0.03,-1.36,-0.06],["O",-4.84,2.4,-1.44,0.54,-2.48,-0.1],["N",4.11,4.11,1.68,-1.34,-1.11,-0.09],["C",3.08,1.31,-5.35,-2.24,-2.24,-0.17],["C",-1.75,-5.45,-1.65,-1.94,0.17,-0.05],["O",5.69,2.69,-0.68,-3.17,0.29,-0.08],["N",-1.15,2.66,5.41,-1.1,1.27,0.03],["C",-2.37,-6.14,-2.13,-1.64,2.62,0.08],["H",-2.2,-6.44,-0.52,3.1,-1.55,-0.89],["H",-4.86,-4.38,0.96,3.05,-1.63,0.91],["H",-5.86,-2.31,-1.8,4.17,-0.5,0.09],["H",-3.98,-1.58,3.69,3.34,1.83,0.18],["H",3.43,-2.57,-5.25,-2.86,-2.15,-1.07],["H",-5.26,-1.52,-0.72,-1.72,-3.2,-0.2],["H",-3.06,0.7,-4.39,-2.91,-2.23,0.7],["H",-3.38,5.67,-1.92,-1.31,3.1,1.01],["H",-5.88,-0.61,0.66,-2.73,2.62,0.05],["H",-0.7,6.13,-1.79,-1.26,3.18,-0.78]],"","A stimulant that blocks adenosine receptors in the brain.","0-1,1-2,2=3,3-4,4=5,5-6,6=7,6-8,8-9,8-10,10=11,10-12,12-13,5-1,12-4,0-14,0-15,0-16,2-17,9-18,9-19,9-20,13-21,13-22,13-23","build"],["Known drugs","Metformin","C₄H₁₁N₅","rxn",[["C",2.08,1.35,-5.65,-1.93,-0.43,-1.04],["N",0.73,1.21,-5.27,-1.43,0.05,0.25],["C",3.47,-0.38,4.16,-2.37,0.9,0.98],["C",4.1,-3.18,-0.35,-0.07,0.2,0.41],["N",0.38,-2.7,5.95,0.47,0.62,1.51],["N",5.19,0.67,0.29,0.76,-0.1,-0.64],["C",5.4,2.65,-2.27,2.01,-0.37,-0.47],["N",-1.08,-3.69,3.93,2.73,-0.44,0.67],["N",3.85,4.52,1.59,2.8,-0.66,-1.53],["H",-0.76,-4.92,1.77,-1.84,0.35,-1.8],["H",-0.84,-6.02,2.44,-2.98,-0.73,-0.97],["H",-4.23,0.57,-4.47,-1.38,-1.32,-1.37],["H",0.43,3.02,4.72,-2.31,0.71,2.05],["H",-4.63,1.28,-3.9,-2.15,1.96,0.79],["H",4.75,0.47,-2.27,-3.41,0.71,0.68],["H",-1.26,1.63,4.87,-0.28,0.76,2.19],["H",4.42,-2.8,2.52,2.15,-0.04,1.42],["H",-0.34,5.42,-1.52,3.59,0.09,0.6],["H",-6.38,0.74,0.23,3.41,-1.45,-1.34],["H",1.6,-0.06,-5.63,2.24,-0.82,-2.36]],"","First-line drug for type 2 diabetes; it lowers glucose production in the liver. Usually given as the hydrochloride salt.","0-1,1-2,1-3,3=4,3-5,5=6,6-7,6-8,0-9,0-10,0-11,2-12,2-13,2-14,4-15,7-16,7-17,8-18,8-19","build"],["Known drugs","Penicillin G","C₁₆H₁₈N₂O₄S","rxn",[["C",1.74,-8.21,-1.8,-2.71,-1.76,1.32],["C",-1.64,-4.76,5.86,-1.67,-0.64,1.24],["C",3.93,-5.58,-1.91,-0.28,-1.25,1.51],["S",1.11,5.07,5.56,-1.66,0.02,-0.49],["C",-0.58,-2.02,-6.66,-1.57,1.79,0.03],["C",-1.36,3.43,-6.11,-0.18,2.47,0.0],["N",-4.93,-6.94,-2.88,0.89,1.85,-0.82],["C",0.55,7.45,-0.55,0.88,1.94,-2.19],["O",-5.91,3.63,0.51,0.06,2.64,-2.78],["C",-1.32,-7.98,-1.46,1.99,1.21,-2.92],["C",-6.87,4.33,4.6,2.35,-0.14,-2.34],["C",-0.37,-4.37,7.9,1.46,-1.21,-2.45],["C",3.47,-7.69,-3.66,1.77,-2.45,-1.88],["C",1.17,6.17,-4.53,2.97,-2.62,-1.2],["C",0.8,-4.92,7.43,3.87,-1.56,-1.08],["C",-2.66,-4.52,5.2,3.56,-0.32,-1.65],["C",-3.85,0.36,-7.49,-0.15,2.12,1.51],["O",5.05,-3.51,-4.59,0.68,2.03,2.38],["N",-3.66,-3.0,7.59,-1.47,1.76,1.5],["C",4.08,0.15,7.32,-1.93,0.56,2.18],["C",5.3,2.77,6.61,-3.41,0.77,2.52],["O",4.74,-0.07,5.87,-4.23,1.42,1.9],["O",0.09,-1.07,8.29,-3.78,0.1,3.63],["H",-6.24,4.77,-3.09,-2.46,-2.6,0.66],["H",-6.96,-3.75,4.04,-2.76,-2.17,2.34],["H",7.77,-4.7,-0.29,-3.71,-1.42,1.04],["H",2.85,6.59,5.53,-0.22,-1.63,2.53],["H",4.21,-2.24,-7.98,0.54,-0.53,1.38],["H",3.69,-4.65,-5.93,-0.08,-2.1,0.84],["H",-7.95,-1.3,0.6,-2.4,2.41,-0.33],["H",4.74,-0.74,7.82,-0.21,3.56,-0.16],["H",-2.5,7.03,4.39,1.53,1.18,-0.39],["H",-7.39,3.4,0.92,2.87,1.87,-2.94],["H",-1.43,8.18,-2.41,1.68,1.06,-3.96],["H",-4.8,3.88,-4.11,0.51,-1.09,-2.97],["H",-4.31,4.49,4.61,1.07,-3.28,-1.97],["H",-7.84,-4.67,0.15,3.21,-3.58,-0.75],["H",-0.11,4.23,6.41,4.81,-1.7,-0.55],["H",3.4,5.5,-6.68,4.27,0.5,-1.55],["H",-4.07,4.19,6.79,-1.38,0.47,3.12],["H",-1.14,-1.86,-8.7,-4.73,0.33,3.74]],"","A beta-lactam antibiotic. Its strained four-membered ring reacts with bacterial cell-wall enzymes and blocks them.","0-1,1-2,1-3,3-4,4-5,5-6,6-7,7=8,7-9,9-10,10=11,11-12,12=13,13-14,14=15,5-16,16=17,16-18,18-19,19-20,20=21,20-22,19-1,18-4,15-10,0-23,0-24,0-25,2-26,2-27,2-28,4-29,5-30,6-31,9-32,9-33,11-34,12-35,13-36,14-37,15-38,19-39,22-40","build"],["Known drugs","Folic acid (vitamin B9)","C₁₉H₁₉N₇O₆","rxn",[["C",6.44,10.02,-3.29,-1.74,0.02,-0.1],["C",-8.2,-4.23,-11.84,-0.38,-0.25,-0.3],["C",-2.53,9.4,5.59,0.61,0.68,0.04],["C",0.65,9.29,7.25,0.18,1.93,0.51],["C",9.36,-0.33,7.89,-1.18,2.22,0.71],["C",-13.32,4.84,-2.51,-2.14,1.25,0.42],["C",-12.11,8.22,-2.59,-3.58,1.59,0.64],["O",10.18,-9.1,1.84,-3.94,2.76,0.67],["N",5.6,-3.88,9.78,-4.44,0.54,0.84],["C",2.02,14.65,4.2,-5.83,0.75,1.23],["C",1.51,0.27,-13.28,-6.72,1.27,0.09],["C",10.95,1.93,5.63,-6.37,0.8,-1.33],["C",11.36,-2.51,-4.26,-6.54,-0.68,-1.55],["O",4.97,-9.5,9.32,-6.91,-1.52,-0.75],["O",10.01,2.97,-6.98,-6.23,-1.03,-2.82],["C",-9.75,2.66,-4.94,-6.41,-0.52,1.88],["O",12.9,0.42,8.0,-7.54,-0.65,2.32],["O",5.57,11.06,2.36,-5.51,-1.53,1.98],["N",-2.32,-9.63,-11.61,1.97,0.5,-0.2],["C",8.59,-2.39,-8.84,2.5,-0.86,-0.33],["C",-2.35,-11.64,-2.21,4.0,-0.8,-0.54],["C",10.25,8.03,3.03,4.53,-0.48,-1.79],["N",9.0,-7.7,-5.14,5.86,-0.4,-2.04],["C",8.57,-3.4,-8.31,6.67,-0.64,-0.99],["C",10.68,1.98,-4.46,6.14,-0.95,0.26],["N",-1.2,-0.32,-12.46,4.81,-1.04,0.53],["C",-3.96,7.73,-10.78,7.12,-1.18,1.34],["O",-4.09,10.57,-4.2,6.79,-1.49,2.49],["N",-13.72,-3.02,0.44,8.44,-1.04,0.99],["C",4.29,9.61,8.17,8.86,-0.76,-0.28],["N",-9.27,2.44,-10.14,8.04,-0.55,-1.26],["N",-10.87,-5.5,-4.9,10.2,-0.69,-0.47],["H",-7.36,6.71,-6.5,-2.47,-0.73,-0.4],["H",3.82,4.03,12.21,-0.12,-1.21,-0.73],["H",-6.36,-4.33,-8.77,0.91,2.71,0.72],["H",-9.88,7.32,1.96,-1.47,3.19,1.08],["H",-0.06,5.39,12.57,-4.06,-0.38,1.07],["H",-5.75,-10.69,-8.94,-5.82,1.49,2.03],["H",-11.88,-0.5,7.44,-6.64,2.36,0.08],["H",-9.36,-11.5,2.54,-7.77,1.04,0.3],["H",-1.24,-7.46,-8.39,-5.35,1.08,-1.59],["H",-8.09,1.56,-11.43,-7.04,1.31,-2.03],["H",-2.35,1.2,11.02,-6.4,-2.0,-2.85],["H",13.03,-1.55,-4.56,-6.06,-2.26,2.34],["H",14.06,-5.93,2.15,2.53,1.05,0.45],["H",6.87,-11.51,6.28,2.29,-1.44,0.57],["H",-11.73,1.02,-1.86,2.06,-1.38,-1.19],["H",8.28,-7.35,2.69,3.88,-0.26,-2.64],["H",7.84,10.14,-8.3,9.11,-1.25,1.71],["H",3.0,0.95,14.89,10.74,-0.28,0.28],["H",5.88,11.55,-5.48,10.43,-0.28,-1.38]],"","A pteridine ring, a CH₂–NH bridge, p-aminobenzoic acid and glutamic acid joined by an amide bond. The body reduces it to tetrahydrofolate before use.","0=1,1-2,2=3,3-4,4=5,5-6,6=7,6-8,8-9,9-10,10-11,11-12,12=13,12-14,9-15,15=16,15-17,2-18,18-19,19-20,20-21,21=22,22-23,23=24,24-25,24-26,26=27,26-28,28-29,29=30,29-31,5-0,25=20,30-23,0-32,1-33,3-34,4-35,8-36,9-37,10-38,10-39,11-40,11-41,14-42,17-43,18-44,19-45,19-46,21-47,28-48,31-49,31-50","build"],["Known drugs","Levodopa to dopamine","C₉H₁₁NO₄ → C₈H₁₁NO₂ + CO₂","rxn",[["N",-3.37,-1.46,0.21,-3.37,-1.46,0.21],["C",-2.09,-0.74,0.43,-2.09,-0.74,0.43],["C",-1.15,-0.91,-0.78,-1.15,-0.91,-0.78],["C",0.23,-0.34,-0.55,0.23,-0.34,-0.55],["C",0.58,0.92,-1.07,0.58,0.92,-1.07],["C",1.85,1.46,-0.85,1.85,1.46,-0.85],["C",2.77,0.74,-0.1,2.77,0.74,-0.1],["O",4.03,1.21,0.15,4.03,1.21,0.15],["C",2.43,-0.51,0.43,2.43,-0.51,0.43],["O",3.34,-1.21,1.17,3.34,-1.21,1.17],["C",1.17,-1.05,0.21,1.17,-1.05,0.21],["C",-2.4,0.75,0.63,-3.3,5.12,1.23],["O",-2.93,1.49,-0.18,-3.75,5.17,0.16],["O",-2.03,1.21,1.84,-2.85,5.06,2.3],["H",-3.17,-2.42,-0.05,-3.17,-2.42,-0.05],["H",-3.85,-1.04,-0.58,-3.85,-1.04,-0.58],["H",-1.63,-1.13,1.34,-1.63,-1.13,1.34],["H",-1.59,-0.45,-1.68,-1.59,-0.45,-1.68],["H",-1.04,-1.98,-1.02,-1.04,-1.98,-1.02],["H",-0.14,1.48,-1.66,-0.14,1.48,-1.66],["H",2.1,2.43,-1.27,2.1,2.43,-1.27],["H",4.12,2.08,-0.28,4.12,2.08,-0.28],["H",4.13,-0.64,1.18,4.13,-0.64,1.18],["H",0.93,-2.02,0.63,0.93,-2.02,0.63],["H",-2.32,2.14,1.84,-2.31,0.33,0.57]],"0-1,1-2,2-3,3-4,4=5,5-6,6-7,6=8,8-9,8-10,1-11,11=12,11-13,10=3,0-14,0-15,1-16,2-17,2-18,4-19,5-20,7-21,9-22,10-23,13-24","Decarboxylation by the enzyme DOPA decarboxylase (it needs vitamin B6 as its cofactor). The enzyme, not shown, supplies the proton. Benserazide blocks this step outside the brain, so more levodopa reaches it.","0-1,1-2,2-3,3-4,4=5,5-6,6-7,6=8,8-9,8-10,10=3,0-14,0-15,1-16,2-17,2-18,4-19,5-20,7-21,9-22,10-23,1-24,11=12,11=13"]],"KF":{"C9H11NO4":"levodopa","C10H15N3O5":"benserazide","C10H14N2O4":"carbidopa","C8H11NO2":"dopamine","C9H8O4":"aspirin","C8H9NO2":"paracetamol","C13H18O2":"ibuprofen","C8H10N4O2":"caffeine","C4H11N5":"metformin","C16H18N2O4S":"penicillin g","C19H19N7O6":"folic acid"}}`);KD.mols.forEach(r=>R.push(r));const KF=KD.KF;
+R.forEach(r=>{if(/^(Ionic|Covalent|Coordinate|Hydrogen|Metallic)$/.test(r[0]))r[0]="Simple chemical bonds"});
+//<chem
+const EL={C:{v:4,en:2.55,r:.42},N:{v:3,en:3.04,r:.42},O:{v:2,en:3.44,r:.4},S:{v:2,en:2.58,r:.5},F:{v:1,en:3.98,r:.34},Cl:{v:1,en:3.16,r:.5},Na:{v:0,en:.93,r:.55,sl:1},Ca:{v:0,en:1,r:.6,sl:2}};
+const MASS={H:1.008,C:12.011,N:14.007,O:15.999,S:32.06,F:18.998,Cl:35.45,Na:22.99,Ca:40.078};
+// fragments: [name, atoms (one letter each), bonds]. Every atom carries the hydrogens that fill its valence
+const FR=[["Benzene ring","CCCCCC","0=1,1-2,2=3,3-4,4=5,5-0"],
+["Pteridine ring","NCNCCCNCCN","0=1,1-2,2=3,3-4,4=5,5-0,4-6,6=7,7-8,8=9,9-5"],
+["Pterin","NCNCCCNCCNNO","0=1,1-2,2-3,3-4,4=5,5-0,4-6,6=7,7-8,8=9,9-5,1-10,3=11"],
+["Carboxylic acid","COO","0=1,0-2"],
+["Glutamic acid","NCCCCOOCOO","0-1,1-2,2-3,3-4,4=5,4-6,1-7,7=8,7-9"]];
+const D={on:false,at:[],bd:[],sel:-1,type:1,fx:{},dirty:true};
+const same=(x,a,b)=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a);
+const cb=i=>D.bd.filter(b=>b.k=="c"&&(b.a==i||b.b==i)),nb=i=>cb(i).map(b=>b.a==i?b.b:b.a),used=i=>cb(i).reduce((s,b)=>s+b.o,0);
+const hc=i=>{const a=D.at[i],e=EL[a.s];return e.v?Math.max(0,e.v+(["N","O","F","Cl"].includes(a.s)?a.q:0)-used(i)):0};
+const carbonyl=c=>cb(c).some(b=>b.o==2&&D.at[b.a==c?b.b:b.a].s=="O");
+const amideN=i=>nb(i).some(c=>D.at[c].s=="C"&&carbonyl(c));
+const acidO=i=>D.at[i].s=="O"&&hc(i)>0&&nb(i).some(c=>D.at[c].s=="C"&&carbonyl(c));
+const basicN=i=>D.at[i].s=="N"&&D.at[i].q==0&&!amideN(i);
+const acylOH=c=>D.at[c].s=="C"&&carbonyl(c)?nb(c).find(o=>D.at[o].s=="O"&&hc(o)>0&&cb(o).length==1):undefined;
+function dist(a,b){const d={[a]:0},q=[a];while(q.length){const x=q.shift();if(x==b)return d[x];for(const y of nb(x))if(d[y]==null){d[y]=d[x]+1;q.push(y)}}return 99}
+function delAtom(i){D.dirty=true;D.bd.forEach(x=>{if(x.dq&&(x.a==i||x.b==i)){const o=x.a==i?x.b:x.a;D.at[o].q-=x.a==o?x.dq[0]:x.dq[1]}});
+D.bd=D.bd.filter(x=>x.a!=i&&x.b!=i);D.bd.forEach(x=>{if(x.a>i)x.a--;if(x.b>i)x.b--});D.at.splice(i,1);D.fx={};D.sel=-1}
+function addFrag(f){D.dirty=true;const sy=f[1].match(/Cl|Na|Ca|[A-Z]/g),b0=D.at.length,x0=b0?Math.max(...D.at.map(a=>a.p.x))+3:0,n=sy.length;
+sy.forEach((s,i)=>D.at.push({s,q:0,p:V(x0+Math.cos(i*6.283/n)*(.4+n*.2),Math.sin(i*6.283/n)*(.4+n*.2),Math.random()*.6-.3)}));
+if(f[2])f[2].split(",").forEach(x=>{const[,i,k,j]=x.match(/(\d+)([-=])(\d+)/);D.bd.push({a:b0+ +i,b:b0+ +j,k:"c",o:k=="="?2:1})})}
+function ionic(a,b){if(D.bd.some(x=>x.k=="i"&&same(x,a,b)))return[0,"These atoms are already linked ionically."];
+const an=["N","O","S","F","Cl"];
+for(const[m,n]of[[a,b],[b,a]]){const M=D.at[m],N=D.at[n];if(!EL[M.s].sl)continue;
+if(!an.includes(N.s))return[0,`${N.s} cannot hold a stable negative charge here. ${M.s} bonds ionically with N, O, S, F or Cl.`];
+const de=EL[N.s].en-EL[M.s].en;if(de<1.5)return[0,`The electronegativity difference is ${de.toFixed(2)}, below 1.5, so electrons are shared rather than transferred.`];
+if(D.bd.filter(x=>x.k=="i"&&(x.a==m||x.b==m)).length>=EL[M.s].sl)return[0,`${M.s} has already given away all its electrons.`];
+if(hc(n)<1)return[0,`${N.s} has no hydrogen to lose, so it cannot become negative.`];
+M.q++;N.q--;D.bd.push({a:m,b:n,k:"i",dq:[1,-1]});return[1,`${M.s} gives an electron to ${N.s}. Electronegativity difference ${de.toFixed(2)}.`]}
+for(const[o,n]of[[a,b],[b,a]])if(acidO(o)&&basicN(n)){D.at[o].q--;D.at[n].q++;D.bd.push({a:o,b:n,k:"i",dq:[-1,1]});return[1,"Salt bridge: the carboxylic acid gives its proton to the amine, forming –COO⁻ and –NH⁺."]}
+if(D.at[a].q*D.at[b].q<0){D.bd.push({a,b,k:"i"});return[1,"Opposite charges attract."]}
+return[0,"Ionic bonds need a metal ion (Na, Ca) with N, O, S, F or Cl, a carboxylic acid with a basic amine, or two opposite charges."]}
+function hbond(a,b){if(D.bd.some(x=>x.k=="h"&&same(x,a,b)))return[0,"These atoms are already hydrogen-bonded."];
+for(const[d,x]of[[a,b],[b,a]]){const Dn=D.at[d],Ac=D.at[x];if(!["N","O","F"].includes(Dn.s)||hc(d)<1)continue;
+if(!(Ac.s=="O"||Ac.s=="F"||(Ac.s=="N"&&Ac.q<=0&&!amideN(x))))continue;
+if(dist(d,x)<3)return[0,"These atoms sit too close together in the same chain to hydrogen-bond."];
+D.bd.push({a:d,b:x,k:"h"});return[1,`The H on ${Dn.s} is attracted to a lone pair on ${Ac.s}.`]}
+return[0,"A hydrogen bond needs an N–H, O–H or F–H donor and an N, O or F acceptor with a lone pair."+(D.at[a].s=="C"||D.at[b].s=="C"?" Carbon–hydrogen is not polar enough.":"")]}
+function attempt(a,b){D.dirty=true;const ty=D.type,A=D.at[a],B=D.at[b],ord=["","single","double","triple"];
+if(a==b)return[0,"Choose two different atoms."];
+if(ty=="x"){const k=D.bd.findIndex(x=>same(x,a,b));if(k<0)return[0,"These atoms have no bond to remove."];const x=D.bd.splice(k,1)[0];if(x.dq){D.at[x.a].q-=x.dq[0];D.at[x.b].q-=x.dq[1]}return[1,"Bond removed."]}
+if(ty=="i")return ionic(a,b);if(ty=="h")return hbond(a,b);
+if(!EL[A.s].v||!EL[B.s].v)return[0,`${EL[A.s].v?B.s:A.s} is a metal ion, so it bonds ionically, not covalently.`];
+if(ty==1)for(const[c,n]of[[a,b],[b,a]]){const o=acylOH(c);if(o!==undefined&&["N","O"].includes(D.at[n].s)&&hc(n)>0&&n!=o){delAtom(o);const c2=c-(o<c?1:0),n2=n-(o<n?1:0);D.bd.push({a:c2,b:n2,k:"c",o:1});return[1,`Condensation: the acid's –OH and an H from ${D.at[n2].s} leave as water, forming ${D.at[n2].s=="N"?"an amide":"an ester"}.`,c2,n2]}}
+const ex=D.bd.find(x=>x.k=="c"&&same(x,a,b)),need=ty-(ex?ex.o:0);
+if(need<1)return[0,"These atoms already share a bond of that order or higher."];
+for(const i of[a,b])if(hc(i)<need)return[0,`${D.at[i].s} has ${hc(i)} hydrogen left to replace, but a ${ord[ty]} bond needs ${need}.`];
+if(ex)ex.o=ty;else D.bd.push({a,b,k:"c",o:ty});return[1,`${A.s}–${B.s} ${ord[ty]} covalent bond. Each atom gives up ${need} hydrogen.`]}
+function shiftRing(s){if(s<0)return[0,"Select an atom in the ring first."];let best=null;
+for(const n of nb(s)){const par={[n]:-1},q=[n];while(q.length){const x=q.shift();for(const y of nb(x)){if(par[y]!==undefined||(x==n&&y==s))continue;par[y]=x;q.push(y)}}
+if(par[s]!==undefined){const cyc=[];for(let x=s;x!=-1;x=par[x])cyc.push(x);if(!best||cyc.length<best.length)best=cyc}}
+if(!best)return[0,"That atom is not in a ring."];
+const E=best.map((x,i)=>D.bd.find(b=>b.k=="c"&&same(b,x,best[(i+1)%best.length]))),os=E.map(e=>e.o);
+if(!os.every((o,i)=>o<3&&o!=os[(i+1)%os.length]))return[0,"This ring does not have alternating single and double bonds, so they cannot shift."];
+E.forEach(e=>e.o=3-e.o);D.dirty=true;return[1,"The ring's double bonds moved by one position.",best]}
+function topo(){D.ang=[];D.sk=new Set();D.at.forEach((_,c)=>{const n=nb(c);for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){D.ang.push([n[i],n[j]]);D.sk.add(n[i]*999+n[j]);D.sk.add(n[j]*999+n[i])}});D.bd.forEach(x=>{D.sk.add(x.a*999+x.b);D.sk.add(x.b*999+x.a)});D.dirty=false}
+function relax(){if(D.dirty)topo();const n=D.at.length,F=D.at.map(()=>V(0,0,0));
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(D.sk.has(i*999+j))continue;const d=D.at[j].p.clone().sub(D.at[i].p),l=Math.max(d.length(),.05);if(l<3){const f=d.multiplyScalar(.12*(3-l)/l);F[i].sub(f);F[j].add(f)}}
+const sp=(i,j,T,k)=>{const d=D.at[j].p.clone().sub(D.at[i].p),l=Math.max(d.length(),.05),f=d.multiplyScalar(k*(l-T)/l);F[i].add(f);F[j].sub(f)};
+D.bd.forEach(x=>sp(x.a,x.b,x.k=="c"?1.5:x.k=="i"?2.4:2.6,x.k=="c"?.4:.15));D.ang.forEach(([i,j])=>sp(i,j,2.6,.2));
+D.at.forEach((a,i)=>a.p.addScaledVector(F[i],.6))}
+function formula(){const c={};let q=0;D.at.forEach((a,i)=>{c[a.s]=(c[a.s]||0)+1;c.H=(c.H||0)+hc(i);q+=a.q});
+const ks=Object.keys(c).sort((x,y)=>x=="C"?-1:y=="C"?1:x=="H"?-1:y=="H"?1:x<y?-1:1);
+return{f:ks.map(k=>k+(c[k]>1?c[k]:"")).join(""),mw:ks.reduce((s,k)=>s+MASS[k]*c[k],0),q}}
+//chem>
+// ---------- drug designer ----------
+function lbl(t){const c=document.createElement("canvas");c.width=192;c.height=64;const g=c.getContext("2d");g.font="bold 34px sans-serif";g.textAlign="center";g.lineWidth=7;g.strokeStyle="#000";g.strokeText(t,96,44);g.fillStyle="#fff";g.fillText(t,96,44);
+const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(1.5,.5,1);return s}
+function rebuild(){world.clear();D.dirty=true;
+D.at.forEach((a,i)=>{const e=EL[a.s],g=new THREE.Group();
+a.m=new THREE.Mesh(new THREE.SphereGeometry(e.r,24,16),new THREE.MeshStandardMaterial({color:color(a.s),roughness:.35}));
+a.sh=new THREE.Mesh(new THREE.SphereGeometry(e.r*1.8,20,14),new THREE.MeshBasicMaterial({color:0x33ff77,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+const t=lbl(a.s+(hc(i)?"H"+sub(hc(i)):"")+(a.q?sup(a.q):""));t.position.y=e.r+.4;g.add(a.m,a.sh,t);
+if(i==D.sel)g.add(new THREE.Mesh(new THREE.SphereGeometry(e.r*1.3,16,12),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true})));
+a.g=g;g.position.copy(a.p);world.add(g)});
+D.bd.forEach(x=>{x.ms=[];const n=x.k=="c"?x.o:x.k=="i"?1:6;for(let k=0;k<n;k++){const r=x.k=="i"?.13:.08,m=x.k=="h"?new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:0x8fe3ff})):new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,10),new THREE.MeshStandardMaterial({color:x.k=="i"?0xffd24a:0xdfeaec,transparent:x.k=="i",opacity:x.k=="i"?.65:1}));x.ms.push(m);world.add(m)}})}
+function frameDes(){for(let k=0;k<4;k++)relax();const n=D.at.length,c=V(0,0,0);let R=1;
+D.at.forEach(a=>c.add(a.p));c.multiplyScalar(1/Math.max(n,1));D.at.forEach(a=>{a.p.sub(c);R=Math.max(R,a.p.length()+1)});world.scale.setScalar(Math.min(1,3.6/R));
+const now=performance.now();
+D.at.forEach((a,i)=>{if(!a.g)return;a.g.position.copy(a.p);a.sh.material.opacity=0;a.m.material.emissive.set(0);const f=D.fx[i];
+if(f){const u=1-(now-f.t0)/1800;if(u<=0)delete D.fx[i];else{a.sh.material.color.set(f.ok?0x33ff77:0xff2a2a);a.sh.material.opacity=.6*u;a.m.material.emissive.set(f.ok?0x14b84a:0xd01010);
+if(!f.ok)a.g.position.add(V(Math.sin(now*.11+i),Math.sin(now*.13+i*2),Math.sin(now*.17+i*3)).multiplyScalar(.12*u))}}});
+for(const x of D.bd){if(!x.ms)continue;const a=D.at[x.a].g.position,v=D.at[x.b].g.position.clone().sub(a),L=v.length()||.01,s=V(-v.y,v.x,.001).normalize(),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),v.clone().normalize());
+x.ms.forEach((m,k)=>{if(x.k=="h"){m.position.copy(a).addScaledVector(v,(k+1)/7);return}
+m.position.copy(a).addScaledVector(v,.5).addScaledVector(s,x.k=="c"?(k-(x.o-1)/2)*.2:0);m.scale.y=L;m.quaternion.copy(q)})}}
+function glow(i,j,ok){const f={ok,t0:performance.now()};D.fx[i]=f;D.fx[j]=f}
+function say(ok,msg){const m=$("dmsg");m.className=ok==null?"":ok?"ok":"no";m.textContent=(ok==null?"":ok?"Possible: ":"Not possible: ")+msg}
+function stats(){const n=D.at.length;if(!n){$("dstat").textContent="Nothing built yet.";return}const f=formula(),par=D.at.map((_,i)=>i);const fd=i=>par[i]==i?i:(par[i]=fd(par[i]));D.bd.forEach(x=>par[fd(x.a)]=fd(x.b));
+const parts=new Set(par.map((_,i)=>fd(i))).size,hit=KF[f.f];
+$("dstat").textContent=`Formula ${f.f}, ${f.mw.toFixed(1)} g/mol${f.q?`, net charge ${f.q>0?"+":""}${f.q}`:""}. ${parts>1?parts+" separate pieces. ":""}${hit?"This matches the formula of "+hit+" (other isomers share it).":""}`}
+function pick(e){const r=ren.domElement.getBoundingClientRect(),mp=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),rc=new THREE.Raycaster();rc.setFromCamera(mp,cam);
+const hit=rc.intersectObjects(D.at.map(a=>a.m))[0];
+if(!hit){D.sel=-1;rebuild();return}const i=D.at.findIndex(a=>a.m==hit.object);
+if(D.sel<0||D.sel==i){D.sel=D.sel==i?-1:i;rebuild();return}
+const j=D.sel;D.sel=-1;const[ok,msg,x,y]=attempt(j,i);glow(x??j,y??i,!!ok);say(!!ok,msg);rebuild();stats()}
+function startDesign(){cur=["","","","design"];D.on=true;t=0;world.rotation.set(0,0,0);rebuild();$("design").style.display="block";$("info").style.display="none";document.querySelector(".ctl").style.display="none";mark("design");stats();say(null,"Add a piece from the palette, pick a bond type, then click one atom and a second atom to join them.")}
+$("pal").append(...[...["C","N","O","S","F","Cl","Na","Ca"].map(s=>[s,s,""]),...FR].map(f=>{const b=document.createElement("button");b.textContent=f[0];b.title=f[2]?"Add "+f[0]:"Add a "+f[0]+" atom with its hydrogens";
+b.onclick=()=>{addFrag(f);for(let k=0;k<150;k++)relax();rebuild();stats();say(null,`Added ${f[0]}. Click one atom, then another, to join them with the selected bond type.`)};return b}));
+$("bt").append(...[[1,"Single covalent"],[2,"Double covalent"],[3,"Triple covalent"],["i","Ionic"],["h","Hydrogen bond"],["x","Remove bond"]].map(([k,n])=>{const b=document.createElement("button");b.textContent=n;if(k==1)b.setAttribute("aria-pressed","true");
+b.onclick=()=>{D.type=typeof k=="number"?k:k;[...$("bt").children].forEach(c=>c.setAttribute("aria-pressed",c==b))};return b}));
+$("shift").onclick=()=>{const[ok,msg,cyc]=shiftRing(D.sel);if(cyc)cyc.forEach(i=>D.fx[i]={ok:true,t0:performance.now()});else if(D.sel>=0)D.fx[D.sel]={ok:false,t0:performance.now()};say(!!ok,msg);rebuild();stats()};
+$("del").onclick=()=>{if(D.sel<0)return say(null,"Select the atom to remove first.");delAtom(D.sel);rebuild();stats();say(null,"Atom removed.")};
+$("clr").onclick=()=>{D.at=[];D.bd=[];D.sel=-1;D.fx={};rebuild();stats();say(null,"Cleared.")};
+// ---------- site chrome ----------
+const hrR=new THREE.WebGLRenderer({antialias:true,alpha:true}),hrS=new THREE.Scene(),hrC=new THREE.PerspectiveCamera(40,1,.1,100),hrG=new THREE.Group();
+hrR.setPixelRatio(Math.min(devicePixelRatio,2));$("hero").appendChild(hrR.domElement);hrS.add(new THREE.HemisphereLight(0xffffff,0x223344,1),hrG);const hrL=new THREE.DirectionalLight(0xffffff,.7);hrL.position.set(3,5,6);hrS.add(hrL);hrC.position.set(0,0,24);
+const hrRM=matchMedia("(prefers-reduced-motion: reduce)").matches,sph=new THREE.SphereGeometry(1,20,14),cy1=new THREE.CylinderGeometry(1,1,1,8),hmat={},hm=c=>hmat[c]||(hmat[c]=new THREE.MeshStandardMaterial({color:c,roughness:.35}));
+// hero slideshow: atom, molecule, drug and ion slides
+const fromR=(kind,n)=>{const r=R.find(x=>x[1].startsWith(n));let atoms,bonds;
+if(r[8]){atoms=r[4].map(a=>({s:a[0],e:V(+a[4],+a[5],+a[6])}));bonds=r[7].split(",").map(x=>{const m=x.match(/(\d+)([-=#])(\d+)/);return[+m[1],+m[3]]})}
+else{atoms=r[4].map(a=>({s:a[0],e:V(a[1],a[2],a[3])}));bonds=r[5].map(b=>[b[0],b[1]])}
+return{kind,name:r[1].replace(/ \(.*\)/,""),f:r[2],atoms,bonds}};
+const bohr=(kind,name,f,s,shells,q)=>({kind,name,f,bohr:{s,shells,q:q||0}});
+const hrSL=[bohr("Atom","Carbon atom","C","C",[2,4]),fromR("Molecule","Water"),fromR("Drug","Aspirin"),bohr("Ion","Sodium ion","Na⁺","Na",[2,8],1),fromR("Molecule","Methane"),fromR("Drug","Folic acid"),bohr("Atom","Oxygen atom","O","O",[2,6]),fromR("Drug","Caffeine"),bohr("Ion","Chloride ion","Cl⁻","Cl",[2,8,8],-1),fromR("Molecule","Carbon dioxide"),fromR("Drug","Levodopa")];
+let hrI=0,hrT0=0,hrP=false,hrO=null;
+function hrShow(i){hrI=(i+hrSL.length)%hrSL.length;hrT0=performance.now();hrG.clear();const sl=hrSL[hrI],o={at:[],bd:[],el:[]};
+$("hkind").textContent=sl.kind;$("hname").textContent=sl.name;$("hf").textContent=sl.f;[...$("hdots").children].forEach((d,k)=>d.setAttribute("aria-current",String(k==hrI)));
+if(sl.bohr){const b=sl.bohr,nuc=new THREE.Mesh(sph,hm(color(b.s)));nuc.scale.setScalar(.7);hrG.add(nuc);o.sc=1.6;
+if(b.q){const gl=new THREE.Mesh(sph,new THREE.MeshBasicMaterial({color:b.q>0?0x4fd8ea:0xff7a72,transparent:true,opacity:.14,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.setScalar(1.7+b.shells.length*1.05);hrG.add(gl)}
+b.shells.forEach((n,k)=>{const g=new THREE.Group(),rad=1.7+k*1.05,es=[];g.rotation.set(.5+k*.8,k*.5,k*.9);g.add(new THREE.Mesh(new THREE.TorusGeometry(rad,.012,6,64),new THREE.MeshBasicMaterial({color:0x8fe3ff,transparent:true,opacity:.35})));
+for(let j=0;j<n;j++){const e=new THREE.Mesh(sph,hm(0xffe14d));e.scale.setScalar(.14);g.add(e);es.push(e)}o.el.push({es,rad,sp:1.1-k*.25,n});hrG.add(g)})}
+else{let mx=1;sl.atoms.forEach((a,k)=>{const m=new THREE.Mesh(sph,hm(color(a.s)));m.scale.setScalar(a.s=="H"?.27:.45);hrG.add(m);mx=Math.max(mx,a.e.length());o.at.push({m,e:a.e,s:V(Math.sin(k*12.9898),Math.sin(k*78.233),Math.sin(k*37.719))})});
+o.at.forEach(a=>a.s.multiplyScalar((mx+2.5)/1.5));o.sc=Math.min(2.2,6.4/(mx+.6));
+sl.bonds.forEach(([i,j])=>{const m=new THREE.Mesh(cy1,hm(0xdfeaec));hrG.add(m);o.bd.push({m,i,j})})}
+hrO=o}
+function heroFrame(){const e=$("hero"),w=e.clientWidth,h=e.clientHeight;if(!w||!h)return;
+if(hrR.domElement.width!=Math.floor(w*hrR.getPixelRatio())){hrR.setSize(w,h);hrC.aspect=w/h;hrC.updateProjectionMatrix()}
+const now=performance.now(),tm=(now-hrT0)/1000,o=hrO,z=ease(tm/1.1)*(1-ease((tm-6.3)/.9)),p=ease((tm-.3)/2.2)*(1-ease((tm-5.8)/1.2));
+hrG.scale.setScalar(Math.max(z,.001)*o.sc*Math.min(1,w/h));
+hrG.rotation.y=now/2200;hrG.rotation.x=.35+Math.sin(now/3500)*.4;
+o.at.forEach(a=>a.m.position.copy(a.s).lerp(a.e,p));
+o.bd.forEach(b=>{const a=o.at[b.i].m.position,v=o.at[b.j].m.position.clone().sub(a);b.m.visible=p>.9;b.m.position.copy(a).addScaledVector(v,.5);b.m.scale.set(.08,v.length(),.08);b.m.quaternion.setFromUnitVectors(V(0,1,0),v.normalize())});
+o.el.forEach(s=>s.es.forEach((m,j)=>{const an=now/1000*s.sp*1.6+j*6.283/s.n;m.position.set(Math.cos(an)*s.rad,Math.sin(an)*s.rad,0)}));
+if(!hrP&&tm>7.4)hrShow(hrI+1);hrR.render(hrS,hrC)}
+hrSL.forEach((sl,k)=>{const b=document.createElement("button");b.setAttribute("aria-label","Show "+sl.name);b.onclick=()=>hrShow(k);$("hdots").appendChild(b)});
+$("hpause").onclick=()=>{hrP=!hrP;$("hpause").textContent=hrP?"Play slideshow":"Pause slideshow"};hrShow(0);
+(function heroLoop(){try{heroFrame()}catch(e){console.error(e)}requestAnimationFrame(heroLoop)})();
+const closeDrawer=()=>{$("drawer").classList.remove("open");$("ptbtn").setAttribute("aria-expanded","false")};
+$("ptbtn").onclick=()=>{const o=$("drawer").classList.toggle("open");$("ptbtn").setAttribute("aria-expanded",String(o));if(o)$("ptclose").focus()};
+$("ptclose").onclick=()=>{closeDrawer();$("ptbtn").focus()};addEventListener("keydown",e=>{if(e.key=="Escape")closeDrawer()});
+$("theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="light"?"dark":"light"};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go,want={bonds:"Simple chemical bonds",rxn:"Acid–base",drugs:"Known drugs"}[g];
+if(g=="design")startDesign();else load(g=="bonds"?R[0]:g=="rxn"?R.find(r=>r[0]=="Acid–base"):R.find(r=>r[1].startsWith("Folic")));
+document.querySelectorAll("#list details").forEach(d=>d.open=d.firstChild.textContent==want);
+$("lab").scrollIntoView({behavior:hrRM?"auto":"smooth"})});
+{let det,gn="";const dz=document.createElement("button");dz.textContent="Design your own drug";dz.dataset.n="design";dz.onclick=startDesign;$("list").appendChild(dz);
+for(const r of R){if(r[0]!=gn){gn=r[0];det=document.createElement("details");det.open=gn=="Simple chemical bonds";const sm=document.createElement("summary");sm.textContent=gn;det.appendChild(sm);$("list").appendChild(det)}
+const b=document.createElement("button");b.textContent=r[3]=="rxn"?r[1]:`${r[1]} (${r[2]})`;b.dataset.n=r[1];b.onclick=()=>load(r);det.appendChild(b)}}
+// periodic table and custom pairs
+const EN={H:2.2,Li:.98,Be:1.57,B:2.04,C:2.55,N:3.04,O:3.44,F:3.98,Na:.93,Mg:1.31,Al:1.61,Si:1.9,P:2.19,S:2.58,Cl:3.16,K:.82,Ca:1,Fe:1.83,Cu:1.9,Zn:1.65,Ge:2.01,As:2.18,Se:2.55,Br:2.96,Rb:.82,Sr:.95,Ag:1.93,I:2.66,Cs:.79,Ba:.89,Au:2.54};
+function val(s){const[,g]=cell(Z(s));if(s=="H")return 1;if(cell(Z(s))[0]>8)return 3;if(kind(s)=="m"){return{Fe:3,Cu:2,Ag:1,Au:3,Zn:2}[s]||(g<3?g:g>12?g-10:Z(s)>56&&Z(s)<104?3:2)}return g>13?18-g:3}
+const gcd=(a,b)=>b?gcd(b,a%b):a,sub=n=>n>1?String.fromCharCode(8320+n):"";
+let first=null;
+function react(x,y){const known=R.find(r=>r[3]!="rxn"&&r[3]!="hbond"&&r[3]!="coord"&&[...new Set(r[4].map(a=>a[0]))].sort().join()==[...new Set([x,y])].sort().join()&&(x!=y||r[4].every(a=>a[0]==x)));
+if(known){load(known);return""}
+if(NG.includes(x)||NG.includes(y))return"Noble gases have full outer shells, so this pair forms no ordinary bond. Try another element.";
+if(Z(x)>103||Z(y)>103)return"Too little is known about this superheavy element to simulate its bonding.";
+const mx=kind(x)=="m",my=kind(y)=="m";
+if(mx&&my){load(["","Metal mixture",x==y?x:x+" + "+y,"metal",lattice(x,y),[],"Two metals share a delocalised electron sea. Whether they actually form a stable alloy depends on the pair."]);return""}
+// metal or less electronegative element goes first
+if(my||(!mx&&(EN[x]||2)>(EN[y]||2)))[x,y]=[y,x];
+const ion=(mx||my)&&(EN[y]||2.2)-(EN[x]||1.3)>=1.5;
+let vx=val(x),vy=val(y),g=gcd(vx,vy),nx=x==y?1:vy/g,ny=x==y?1:vx/g,order=x==y?(x=="H"||val(x)==1?1:x=="N"?3:x=="O"?2:1):g>1&&nx==1&&ny==1?Math.min(g,3):1;
+if(nx>2||ny>4){nx=ny=1}
+const atoms=[],bonds=[],big=ny>=nx?x:y,small=big==x?y:x,n=Math.max(nx,ny),cen=Math.min(nx,ny);
+const q=s=>ion?(s==x?vx:-vy):0;
+if(cen==1){atoms.push([big,n==1?-1.1:0,0,0,q(big)]);const pos=n==1?[[1.1,0,0]]:n==2?[[-2,0,0],[2,0,0]]:n==3?[[0,2,0],[1.7,-1,0],[-1.7,-1,0]]:tet.map(v=>v.map(c=>c*1.3));
+pos.forEach((p,i)=>{atoms.push([small,...p,q(small)]);bonds.push([0,i+1,ion?1:order])})}
+else{atoms.push([x,-.9,0,0,q(x)],[y,.9,0,0,q(y)]);bonds.push([0,1,1])}
+// electrons go from the metal to the nonmetal
+if(ion&&atoms[0][4]<0){bonds.forEach(b=>[b[0],b[1]]=[b[1],b[0]])}
+const f=x==y?x+"₂":x+sub(nx)+y+sub(ny);
+load(["","Predicted pair",f,ion?"ionic":"cov",atoms,bonds,"Estimated from electronegativity and typical valence. The real product, structure or bond type may differ, and some pairs do not react readily."]);return""}
+S.forEach((s,i)=>{const b=document.createElement("button"),[r,c]=cell(i+1);b.className=kind(s);b.style.gridArea=r+"/"+c;b.innerHTML=`<small>${i+1}</small>${s}`;
+b.onclick=()=>{if(!first){first=s;b.setAttribute("aria-pressed","true");$("pick").textContent=s+" selected. Now choose the second element."}
+else{const m=react(first,s);document.querySelectorAll("#pt button").forEach(e=>e.removeAttribute("aria-pressed"));$("pick").textContent=m||`Reacted ${first} with ${s}. Watch it in the lab above, or choose another pair.`;if(!m)closeDrawer();first=null}};$("pt").appendChild(b)});
+load(R[0]);requestAnimationFrame(loop);
+</script></body></html>
